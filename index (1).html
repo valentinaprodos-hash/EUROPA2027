@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europa 2027: viaje armado por nosotros</title>
+<meta name="claude:search" content="Planificador interactivo de un viaje de 15 días por España, Francia, Italia y Portugal en 2027 para tres personas. Se elige época, ruta y nivel de gasto y la página calcula el costo por persona en euros y dólares, sin vuelos, con un mapa de la ruta, itinerario día por día de cuatro opciones, comparador de temporadas, trenes entre ciudades y requisitos de entrada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#14161c,#eef1f7);--mute:light-dark(#545b6b,#a9b1c3);--blue:#1f47c9;--blue2:light-dark(#e8eeff,#16234a);--sun:#f4c430;--red:#e2412b;--line:light-dark(#dfe3ec,#263252);--card:light-dark(#f6f8fc,#131d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(22px,3vw,32px)}h3{font-size:17px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto;display:flex;gap:8px;white-space:nowrap}.scroll a{flex:none}
+html{scroll-padding-top:72px}
+header{background:var(--blue);color:#fff;padding:28px 0 34px}
+header p{max-width:680px;opacity:.92;margin:.2em 0 0}
+nav{border-bottom:1px solid var(--line);padding:10px 0;background:var(--bg)}
+nav a{padding:6px 12px;border-radius:99px;background:var(--card);text-decoration:none;font-size:14px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;padding:24px 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:14px}
+.grp label.t{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{background:var(--card);border-radius:16px;padding:18px}
+.big .n{font-family:Unbounded,sans-serif;font-size:clamp(34px,5vw,48px);line-height:1}
+.big .u{font-size:20px;color:var(--mute);margin-top:4px}
+.vs{margin-top:14px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.r{background:var(--red)}.bar i.s{background:var(--sun)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.row b{text-align:end;font-weight:600}
+svg text{font-family:Inter,sans-serif}
+.map{background:var(--blue2);border-radius:16px;padding:8px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.band{background:var(--blue2)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.band .card{border-color:transparent}
+.card.on{outline:3px solid var(--blue)}
+.card ul{padding-left:18px;margin:.4em 0}
+.card li{margin:.2em 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sun);color:#14161c;margin:0 4px 4px 0}
+.tag.r{background:var(--red);color:#fff}.tag.b{background:var(--blue);color:#fff}
+.mute{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:end;white-space:nowrap}
+tfoot td{font-weight:700}
+.legs{display:grid;gap:10px}
+.leg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:12px 14px}
+@media(max-width:640px){.leg{grid-template-columns:minmax(0,1fr)}}
+.leg .p{font-weight:700;white-space:nowrap}
+input[type=number]{font:inherit;font-size:16px;width:7em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+details{background:var(--card);border-radius:12px;padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+.days{display:grid;gap:10px;margin-top:12px}
+.day{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.hr{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:start;padding:5px 0;border-top:1px solid var(--line)}.hr .tag{margin:0}.tag.g{background:var(--line);color:var(--ink)}@media(max-width:600px){.hr{grid-template-columns:3.4em minmax(0,1fr)}.hr .tag{grid-column:2;justify-self:start}}
+.d3{grid-template-columns:4.5em minmax(0,1fr) minmax(0,17em)}
+.money{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;align-self:start}
+.mt{font-weight:700;margin-bottom:4px}
+.mi{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.mi b{white-space:nowrap;font-weight:600}
+.mtot{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-top:6px}
+@media(max-width:860px){.d3{grid-template-columns:4.5em minmax(0,1fr)}.d3 .money{grid-column:1/-1}}
+.dn{font-family:Unbounded,sans-serif;font-size:14px;color:var(--blue)}
+.cityband{background:var(--blue);color:#fff;border-radius:12px;padding:14px 16px;margin-top:10px}
+.cityband .mute{color:#fff;opacity:.9}
+footer{padding:28px 0 50px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tfoot tr{display:table-row}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<h1>Europa 2027, armado por nosotros</h1>
+<p>15 días, 3 viajeros (Vale, prima y tío) saliendo desde Mendoza. Calculadora sin vuelos internacionales. Elegí época, ruta y nivel de gasto y mirá cuánto sale por persona en euros y dólares, contra los USD 4.000 del paquete de agencia.</p>
+</div></header>
+<nav><div class="w scroll"><a href="#plan">Calculadora</a><a href="#epocas">Épocas</a><a href="#rutas">Rutas</a><a href="#itinerario">Itinerario</a><a href="#vuelos">Vuelos</a><a href="#desglose">Desglose</a><a href="#trenes">Traslados</a><a href="#niveles">Niveles</a><a href="#papeles">Papeles</a><a href="#fuentes">Fuentes</a></div></nav>
+
+<main>
+<div class="w hero" id="plan">
+ <div class="ctl">
+  <div class="grp"><label class="t">Época</label><div class="seg" id="sSeason"></div></div>
+  <div class="grp"><label class="t">Ruta</label><div class="seg" id="sRoute"></div></div>
+  <div class="grp"><label class="t">Nivel de gasto</label><div class="seg" id="sTier"></div></div>
+  <div class="big">
+   <div class="mute">Costo estimado por persona, sin vuelos desde Argentina</div>
+   <div class="n" id="tEur">€0</div>
+   <div class="u" id="tUsd">USD 0</div>
+   <div class="mute" id="tDay"></div>
+   <div class="vs" id="vs"></div>
+  </div>
+ </div>
+ <div class="map"><svg id="map" viewBox="0 0 600 390" role="img" aria-label="Mapa de la ruta elegida"></svg>
+  <div class="mute" style="padding:4px 8px" id="mapNote"></div></div>
+</div>
+
+<section id="epocas" class="band"><div class="w">
+<h2>Septiembre gana, noviembre es el más barato</h2>
+<p class="mute">Promedios históricos de máxima diaria. Barras: más llena es mejor para ustedes (más sol, menos gente, más barato, más playa).</p>
+<div class="g3" id="seasons"></div>
+</div></section>
+
+<section id="rutas"><div class="w">
+<h2>Cuatro rutas, de oeste a este</h2>
+<p class="mute">Todas suman 13 noches de alojamiento: 16 días puerta a puerta, contando la salida de Ezeiza y la llegada de vuelta (ver el itinerario). Avanzan de oeste a este, sin volver para atrás. Italia queda al final porque Roma tiene buenos vuelos de vuelta. Tocá una para usarla en la calculadora. El vuelo de ida y vuelta conviene comprarlo "multidestino": llegar a la primera ciudad y volver desde la última.</p>
+<div class="g4" id="routes"></div>
+</div></section>
+
+<section id="itinerario" class="band"><div class="w">
+<h2>Itinerario día por día</h2>
+<p class="mute">Elegí la opción. El plan cambia con la época (playa en agosto y septiembre; museos y bares en noviembre). Cada ciudad tiene al menos una tarde libre. Los lugares salen de guías de locales y notas de prensa recientes (ver fuentes); antes de ir, confirmen horarios porque algunos cierran lunes o en agosto.</p>
+<div class="seg" id="iTabs"></div>
+<div id="iHead"></div>
+<div id="iDays" class="days"></div>
+</div></section>
+
+<section id="vuelos"><div class="w">
+<h2>Vuelos desde Mendoza: entrar por Madrid y volver desde Roma</h2>
+<p>Lo más barato y eficiente desde Buenos Aires es un pasaje <b>multidestino</b> (no dos tramos sueltos): ida a <b>Madrid</b> y vuelta desde <b>Roma</b>. Son los dos destinos europeos con más vuelos directos desde Ezeiza, y así no tienen que volver sobre sus pasos.</p>
+<div class="card" style="margin-bottom:14px"><h3>Saliendo desde Mendoza</h3>
+<p>No hay vuelos directos de Mendoza a Europa (la provincia negocia uno con Air Europa para 2027, todavía sin confirmar). Hay dos caminos:</p>
+<ul>
+<li><b>Por Ezeiza, en un solo pasaje (recomendado):</b> Mendoza → Ezeiza → Madrid, y a la vuelta Roma → Ezeiza → Mendoza, con Aerolíneas Argentinas y sus socios. La valija va directo, y si se atrasa el vuelo de cabotaje, la aerolínea los reubica. Calculen USD 100–200 más que saliendo desde Buenos Aires: unos <b>USD 1.200–1.800 ida y vuelta</b>. Ojo: si el cabotaje llega a Aeroparque, hay que cruzar a Ezeiza (1 a 1h30); busquen que llegue a Ezeiza.</li>
+<li><b>Por Santiago de Chile con LATAM:</b> Mendoza → Santiago (1 hora) → Madrid. Hubo promos desde Mendoza a Madrid de <b>USD 900–955 ida y vuelta</b> en oct–nov 2026. La contra es que LATAM no vuela directo a Roma: habría que volver desde Madrid (vuelo low cost Roma → Madrid el último día) o aceptar escalas extra a la vuelta.</li>
+</ul>
+<p class="mute">Nunca compren el cabotaje y el internacional en pasajes separados con poco margen: si se atrasa el primero, pierden el segundo.</p></div>
+<div class="card" style="overflow-x:auto"><table class="stack">
+<thead><tr><th>País de entrada o salida</th><th>Vuelos directos desde Ezeiza</th><th>Precio orientativo ida y vuelta</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td><b>España (Madrid)</b></td><td>Aerolíneas Argentinas (11 a 12 por semana en 2027), Iberia, Air Europa y Plus Ultra</td><td>USD 1.000–1.600</td><td><span class="tag b">Mejor para llegar</span> Más competencia, más horarios y más ofertas</td></tr>
+<tr><td><b>Italia (Roma)</b></td><td>Aerolíneas Argentinas (5 por semana desde mayo 2027) e ITA Airways</td><td>USD 1.050–1.600</td><td><span class="tag b">Mejor para volver</span> Directo y al final de la ruta</td></tr>
+<tr><td><b>Francia (París)</b></td><td>Air France</td><td>USD 1.200–1.800</td><td>Suele ser más caro; sirve si aparece una promo</td></tr>
+<tr><td><b>Portugal (Lisboa o Porto)</b></td><td>Ninguno: TAP y LATAM con escala en Brasil</td><td>USD 1.100–1.600</td><td>Escala obligada; conviene llegar a Porto en low cost desde Madrid</td></tr>
+</tbody></table></div>
+<div class="g3" style="margin-top:16px">
+<div class="card"><h3>Ofertas reales de referencia</h3><ul>
+<li>Ida a Madrid y vuelta desde Roma: desde USD 1.164 con Air Europa (oct–nov 2026).</li>
+<li>Ida a Roma y vuelta desde Madrid: desde USD 1.037 con ITA y Lufthansa (agosto 2026).</li>
+<li>Ida a Lisboa y vuelta desde Madrid: desde USD 1.094 con LATAM y TAP, con escala.</li></ul>
+<p class="mute">Son ofertas con solo equipaje de mano. Valija despachada: sumá unos USD 100–200.</p></div>
+<div class="card"><h3>Por qué la opción 4 arranca en Madrid</h3><p>Antes la ruta empezaba en Porto, que no tiene vuelos desde Argentina. Ahora llegan directo a Madrid, hacen un vuelo low cost de 1h15 a Porto, siguen a París y terminan en Roma. Tiene la misma cantidad de vuelos internos y les ahorra una escala.</p></div>
+<div class="card"><h3>Cuándo comprar</h3><ul>
+<li>Para septiembre de 2027, entre 6 y 9 meses antes: de enero a abril de 2027.</li>
+<li>Activen alertas en Google Flights o Turismocity para la búsqueda "Buenos Aires–Madrid / Roma–Buenos Aires".</li>
+<li>Fin de agosto es lo más caro; principios de noviembre, lo más barato.</li>
+<li>Compren los tres en la misma reserva.</li></ul></div>
+</div>
+</div></section>
+
+<section id="desglose" class="band"><div class="w">
+<h2 id="dTitle">Desglose</h2>
+<p class="mute">Alojamiento compartido entre 3 (departamento de 2 dormitorios o habitación triple). "Gasto diario" es comida, transporte local, entradas y salidas por persona.</p>
+<div class="card" style="overflow-x:auto"><table class="stack" id="dTable"></table></div>
+</div></section>
+
+<section id="trenes" class="band"><div class="w">
+<h2>Traslados entre ciudades</h2>
+<p class="mute">Precio por persona en clase económica, comprando con 1 a 3 meses de anticipación. En vuelos low cost sumá la valija despachada (unos €25 a €50 por tramo).</p>
+<div class="legs" id="legs"></div>
+<details><summary>Cuándo y dónde comprar</summary>
+<ul>
+<li>Trenes españoles (Renfe, Iryo, Ouigo): abren venta unos 2 a 4 meses antes. Madrid–Barcelona tiene tres empresas compitiendo, así que hay pasajes muy baratos.</li>
+<li>Trenes franceses (SNCF, TGV inOui y Ouigo) y Barcelona–París: abren hasta 6 meses antes.</li>
+<li>Trenitalia y Italo: abren unos 4 meses antes; las tarifas "Economy" y "Super Economy" se agotan rápido.</li>
+<li>París–Milán: volvió a funcionar en abril de 2025 tras el derrumbe del túnel de Fréjus (Frecciarossa y TGV).</li>
+<li>Lisboa–Madrid: no hay tren directo hasta ~2030. Por tren son 3 trenes y 8 a 12 horas; conviene avión o bus nocturno.</li>
+<li>Para comparar todo junto: Trainline u Omio. Para comprar más barato, la web de cada empresa.</li>
+</ul></details>
+</div></section>
+
+<section id="niveles"><div class="w">
+<h2>Qué incluye cada nivel</h2>
+<div class="g3" id="tiers"></div>
+</div></section>
+
+<section id="papeles"><div class="w">
+<h2>Papeles para entrar con pasaporte argentino</h2>
+<div class="g3">
+<div class="card"><h3>No necesitan visa</h3><ul>
+<li>Hasta 90 días en 180 en todo el espacio Schengen (España, Francia, Italia y Portugal lo son).</li>
+<li>Pasaporte vigente al menos 3 meses después de la fecha de salida de Europa.</li>
+<li>La visa de EE.UU. no sirve ni hace falta acá.</li></ul></div>
+<div class="card"><h3>Lo nuevo</h3><ul>
+<li><b>EES</b>: en la primera entrada les toman huellas y foto en la frontera. Es gratis; esperen filas más largas.</li>
+<li><b>ETIAS</b>: permiso online de €20. Todavía no tiene fecha: la UE lo postergó y avisará varios meses antes. Revisen antes de sacar los vuelos.</li></ul></div>
+<div class="card"><h3>Lleven a mano</h3><ul>
+<li>Seguro de viaje con cobertura médica (mínimo €30.000; para 15 días ronda USD 60 a 120 por persona).</li>
+<li>Pasaje de vuelta, reservas de alojamiento y prueba de fondos (tarjeta o extracto).</li>
+<li>Tasas turísticas: se pagan en el alojamiento, ya están sumadas en la calculadora.</li></ul></div>
+</div>
+</div></section>
+
+<section id="fuentes" class="band"><div class="w">
+<h2>Supuestos y fuentes</h2>
+<div class="g3">
+<div class="card"><h3>Tipo de cambio</h3>
+<p><label for="fx">1 euro = </label><input type="number" id="fx" step="0.01" min="0.5" max="2"> USD</p>
+<p class="mute">Cotización de principios de diciembre de 2026: ~1,08. Cambiala y se recalcula todo.</p></div>
+<div class="card"><h3>Cómo estimé los precios</h3>
+<p class="mute">Alojamiento: rangos típicos de Airbnb y hoteles para 3 personas en barrios seguros y céntricos, con septiembre como base; fin de agosto +5% y principios de noviembre −28%. Son estimaciones para comparar opciones, no cotizaciones. Los vamos a ajustar con búsquedas reales cuando elijas ruta y fechas.</p></div>
+<div class="card"><h3>Fuentes</h3><ul class="mute">
+<li><a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en">Comisión Europea: ETIAS</a></li>
+<li><a href="https://www.which.co.uk/news/article/etias-visa-waiver-europe-aUyAH7U3Hd2p">Which?: ETIAS sin fecha (ago 2026)</a></li>
+<li><a href="https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm">Seat61: Madrid–Lisboa en tren</a></li>
+<li><a href="https://www.trenvista.net/en/passenger/paris-milan-trains-resume-after-reopening-of-the-frejus-tunnel/">Trenvista: vuelve París–Milán</a></li>
+<li><a href="https://www.mappr.co/europe-tourist-taxes/">Mappr: tasas turísticas 2026</a></li>
+<li><a href="https://www.euronews.com/2026/02/18/planning-a-holiday-in-europe-this-year-all-of-2026s-new-tourist-taxes-explained">Euronews: Barcelona duplica su tasa</a></li>
+<li><a href="https://www.nationalgeographic.com/travel/article/this-is-where-locals-in-lisbon-are-hanging-out-right-now">NatGeo: dónde salen los locales en Lisboa (sep 2026)</a></li>
+<li><a href="https://www.wheregoesrose.com/bonfim-porto/">Where Goes Rose: Bonfim, Porto</a></li>
+<li><a href="https://www.afar.com/magazine/how-to-hang-like-a-local-in-madrids-trendiest-neighborhood">Afar: Lavapiés como local</a></li>
+<li><a href="https://nationalgeographic.com/travel/article/barcelona-food-guide-markets-vermouth-bars">NatGeo: mercados y vermut en Barcelona</a></li>
+<li><a href="https://www.afar.com/magazine/paris-neighborhoods-not-to-miss">Afar: barrios de París (abr 2026)</a></li>
+<li><a href="https://www.lonelyplanet.com/articles/ultimate-weekend-in-nice">Lonely Planet: un finde en Niza</a></li>
+<li><a href="https://www.mrandmrssmith.com/editorial/travel-guides/ultimate-oltrarno-neighbourhood-guide">Mr &amp; Mrs Smith: Oltrarno, Florencia</a></li>
+<li><a href="https://www.idealista.it/en/news/lifestyle-in-italy/2025/09/11/268506-hidden-neighbourhoods-in-rome-leafy-lanes-street-art-local-life">Idealista: barrios ocultos de Roma</a></li>
+<li><a href="https://www.lonelyplanet.com/articles/best-neighborhoods-in-naples">Lonely Planet: barrios de Nápoles</a></li>
+<li><a href="https://www.aeroroutes.com/eng/261203-arns27eu">AeroRoutes: Aerolíneas Argentinas a Europa 2027</a></li>
+<li><a href="https://www.forbesargentina.com/negocios/vuelo-directo-buenos-aires-lisboa-e-intercambio-comercial-planes-portugal-potenciar-negocios-argentina-n98621">Forbes Argentina: sin directo a Lisboa (sep 2026)</a></li>
+<li><a href="https://promociones-aereas.com.ar/2026/05/multidestino-europeo-vuelos-a-madrid-directos-con-regreso-desde-roma-desde-buenos-aires-air-europa-md-p.html">Promos Aéreas: Madrid ida, Roma vuelta</a></li>
+<li><a href="https://promociones-aereas.com.ar/2026/05/roma-desde-buenos-aires-con-regreso-desde-madrid-ita-lufthansa-md-p.html">Promos Aéreas: Roma ida, Madrid vuelta</a></li>
+<li><a href="https://promociones-aereas.com.ar/2026/08/europa-lisboa-madrid-con-carry-on-desde-buenos-aires-latam-tap-md-p.html">Promos Aéreas: Lisboa ida, Madrid vuelta</a></li>
+<li><a href="https://www.iprofesional.com/negocios/455110-ni-buenos-aires-ni-cordoba-provincia-negocia-con-aerolinea-por-vuelos-directos-a-madrid">iProfesional: Mendoza negocia vuelo directo a Madrid</a></li>
+<li><a href="https://promociones-aereas.com.ar/ciudad/madrid-desde-mendoza">Promos Aéreas: Mendoza a Madrid</a></li>
+<li><a href="https://stockwirex.com/news/euro-dollar-exchange-rate-low-december-2026/">Euro/dólar, dic 2026</a></li></ul></div>
+</div>
+</div></section>
+</main>
+<footer><div class="w">Próximo paso: elegir opción y época, y bajar el itinerario a horarios, reservas y precios reales. Precios orientativos, sin pasajes internacionales.</div></footer>
+
+<script>
+{
+const C={
+ lis:{n:'Lisboa',x:-9.14,y:38.72,L:[130,190,330],i:.85,tx:[4,4,4]},
+ opo:{n:'Porto',x:-8.61,y:41.15,real:'Airbnb real, sept 2027: USD 195–265 por 2 noches para 3',L:[90,105,118],i:.8,tx:[0,0,0]},
+ mad:{n:'Madrid',x:-3.70,y:40.42,real:'Airbnb real, sept 2027: USD 333–652 por 3 noches para 3',L:[103,139,201],i:1,tx:[0,0,0]},
+ bcn:{n:'Barcelona',x:2.17,y:41.39,L:[160,230,380],i:1.1,tx:[8,12,15]},
+ par:{n:'París',x:2.35,y:48.86,real:'Airbnb real, sept 2027: USD 306–505 por 2 noches para 3',L:[145,181,223],i:1.3,tx:[0,0,0]},
+ nce:{n:'Niza',x:7.26,y:43.70,L:[160,230,370],i:1.2,tx:[2,3,4]},
+ rom:{n:'Roma',x:12.50,y:41.90,real:'Airbnb real, sept 2027: USD 231–452 por 2 noches para 3',L:[118,139,197],i:1.05,tx:[0,0,0]},
+ flo:{n:'Florencia',x:11.25,y:43.77,L:[160,230,370],i:1.1,tx:[5,6,7]},
+ nap:{n:'Nápoles',x:14.27,y:40.85,real:'Airbnb real en Centro Storico, sept 2027: USD 151–339 por 2 noches para 3',L:[80,97,140],i:.8,tx:[0,0,0]},
+ ama:{n:'Costa Amalfitana',x:15.0,y:39.9,real:'Airbnb real en Meta di Sorrento, sept 2027: USD 315–508 por 2 noches para 3',L:[147,192,235],i:1.15,tx:[0,0,0]},
+ mil:{n:'Milán',x:9.19,y:45.46},
+ ven:{n:'Venecia',x:12.33,y:45.44},
+ bol:{n:'Bolonia',x:11.34,y:44.49}
+};
+const G={
+ lis:{dorm:'Príncipe Real, Chiado, Graça o Campo de Ourique. Evitá alojarte junto a Martim Moniz e Intendente: de día está bien, de noche es más pesado.',
+  sup:'Pingo Doce y Continente. Comprá conservas de sardina y atún, queijo da Serra, vinho verde (€3–5) y pastéis de nata de súper para el desayuno.',
+  arr:'Llegada. Dejan las valijas y bajan caminando por Príncipe Real hasta el Miradouro de São Pedro de Alcântara. Cena liviana: bifana (sándwich de cerdo, ~€4) y una ginjinha (licor de guinda) en el Rossio.',
+  d:[
+  'Mañana: subida a pie por Alfama y Mouraria sin mapa, hasta el Miradouro da Senhora do Monte. Bifanas en As Bifanas do Afonso. Tarde: tranvía o caminata a Santos y Cais do Sodré; un trago en el Quiosque do Pipo, el kiosco de Santos que recomiendan los locales. Noche: fado espontáneo en Tasca do Chico (Bairro Alto). Llegar temprano, es chiquito.',
+  'Mañana: tren desde Cais do Sodré a Carcavelos o Cascais (~€2,40, 30–40 min) para playa, si es agosto o septiembre. En noviembre, cambialo por el Museo Gulbenkian y su jardín. Tarde libre o compras en Baixa. Atardecer: ferry a Cacilhas (Almada) para ver Lisboa desde el otro lado del río, picnic en Jardim do Rio. Noche: Marvila, las antiguas bodegas de vino convertidas en bares y cervecerías.'
+  ]},
+ opo:{dorm:'Baixa, Cedofeita o Bonfim. La Ribeira es linda pero ruidosa y cara.',
+  sup:'Pingo Doce, Continente y el Mercado do Bolhão (renovado en 2022). Llevate vino de Oporto de súper (desde €6), conservas y bolo de arroz para el desayuno.',
+  arr:'Llegada y paseo por la Baixa hasta el Mercado do Bolhão. Atardecer en el Jardim das Virtudes. Cena: la primera francesinha (sándwich gratinado con salsa de cerveza) en el barrio de Bonfim.',
+  d:[
+  'Mañana: cruzar el puente Dom Luís I a pie por arriba y bajar a Vila Nova de Gaia. Una cata en una bodega de Oporto (desde ~€15). Tarde: sándwich de pernil en Casa Guedes y siesta. Noche: la calle Galerias de Paris y alrededores es donde sale la gente joven. Cerveza artesanal en Letraria (jardín escondido, más de 100 cervezas).',
+  'Día de mar: tranvía 1 o bus 500 hasta Foz do Douro y caminata por la costa hasta Matosinhos. Almuerzo de pescado a la parrilla en la calle de los asadores (~€15). Tarde libre. Atardecer en los Jardins do Palácio de Cristal. Opcional: en lugar de esto, tren al valle del Douro (Pinhão, ~2h30) para ver viñedos.'
+  ]},
+ mad:{dorm:'Chamberí, Malasaña, Chueca o Retiro. Lavapiés y La Latina son buenísimos para salir; para dormir, mejor un poco más al norte.',
+  sup:'Mercadona es el clásico (y barato), también Día y Carrefour Express. Comprá jamón o lomo envasado, aceite de oliva, turrón, Cola Cao, vino de Rioja o Ribera desde €4 y patatas fritas al aceite de oliva.',
+  arr:'Llegada. Caminata por el Barrio de las Letras hasta la Plaza Mayor: bocadillo de calamares (~€4–5) en el clásico Bar La Campana. Atardecer en el Templo de Debod, que es donde va la gente del barrio. Noche: cañas (cerveza chica) por la Cava Baja en La Latina.',
+  d:[
+  'Mañana: Retiro con el Palacio de Cristal, después tostada con tomate en algún bar de Ibiza o Goya. Tarde: siesta y entrada gratis al Prado en la última franja (lunes a sábado de 18 a 20, domingos de 17 a 19). Noche: Malasaña, por Plaza del Dos de Mayo, y concierto de jazz o blues en Café Central o Clamores (mirá la agenda).',
+  'Domingo ideal: El Rastro de mañana y después vermut en La Latina, que es el ritual madrileño. Otro día de la semana: Mercado de San Fernando en Lavapiés, con puestos de comida y el bar de vinos Bendito. Tarde libre o compras en Fuencarral. Noche: Lavapiés, con flamenco en Sala Juglar y la Tabacalera (centro cultural) si hay muestra.'
+  ]},
+ bcn:{dorm:'Gràcia, Eixample o Sant Antoni. Evitá alojarte en el Raval y cuidá mucho los celulares en la Rambla y en el metro.',
+  sup:'Mercadona, Bonpreu y Condis. Comprá fuet, pan con tomate para armar en casa, cava (desde €5), crema catalana en sobre y vermut de grifo embotellado.',
+  arr:'Llegada. Primera noche en Gràcia: Plaça del Sol y Plaça de la Virreina, helado de pistacho en Amma Gelato. Croquetas y vermut en Bodega E Marin.',
+  d:[
+  'Mañana: Sagrada Família con entrada comprada antes (la primera hora es la mejor luz). Tarde: Mercat de Sant Antoni (familias con puestos de hace décadas) y siesta. Noche: tapeo en la calle Blai de Poble-sec, con pintxos a €1–2. Después, concierto en Sala Apolo o jazz en Jamboree (Plaça Reial).',
+  'Playa: Bogatell o Nova Icària, más locales que la Barceloneta. Vermut en Bar Electricitat (Barceloneta, abierto desde 1908). Tarde libre. Atardecer en los Búnkers del Carmel, la vista que eligen los barceloneses (llevá algo para tomar).',
+  'Mañana: Barrio Gótico y el Born temprano, antes de que llegue la gente. Mercado de Santa Caterina. Tarde: Park Güell o el Museo Picasso (gratis los jueves a la tarde con reserva). Noche: bikini (tostado de jamón y queso) en Granja Vendrell y un absenta en Bar Marsella (abierto desde 1820).'
+  ]},
+ par:{dorm:'Marais, 11e (Oberkampf, Bastille), 9e (SoPi) o Canal Saint-Martin. Evitá dormir en la zona de Gare du Nord y La Chapelle.',
+  sup:'Monoprix, Franprix y Carrefour City. Comprá quesos (comté, brie), baguette, mostaza Maille, galletitas Bonne Maman, chocolate Côte d’Or, vino tinto desde €5 y sal de Guérande. Las cenas tipo picnic les ahorran mucho.',
+  arr:'Llegada. Caminata por el Canal Saint-Martin, con picnic armado con cosas del súper a la orilla, como hacen los parisinos. Si es verano, sigan hasta República.',
+  d:[
+  'Mañana: Belleville. Subir al Parc de Belleville por la vista de la Torre Eiffel y comer el menú económico de Le Cadoret. Tarde: Montmartre por las calles de atrás, no por la escalinata. Noche: Bouillon Pigalle o Bouillon Chartier, comida francesa clásica a precio bajo. Después, Torre Eiffel iluminada desde el Trocadéro: brilla 5 minutos al principio de cada hora.',
+  'Mañana: Louvre u Orsay con entrada reservada; Orsay abre hasta tarde los jueves. Tarde: Marais, con el Marché des Enfants Rouges (sándwiches de Chez Alain Miam Miam) y el falafel de la rue des Rosiers. Tarde libre para compras. Noche: jazz en Caveau de la Huchette (desde 1946) o en la rue des Lombards.',
+  'Día lento: Marché d’Aligre a la mañana, que es el mercado más barato y local. Croissant en Du Pain et des Idées (cerrado fines de semana). Tarde libre o Versailles en RER C (media jornada). Noche: bares de la Butte-aux-Cailles (13e) o de la rue Oberkampf.'
+  ]},
+ nce:{dorm:'Libération, el Port o Carré d’Or. Cerca de la estación Nice-Ville, de noche, es más pesado.',
+  sup:'Monoprix, Carrefour City y el mercado de la Libération. Comprá aceite de oliva de Niza, herbes de Provence, rosado de Provence y tapenade.',
+  arr:'Llegada. Socca (panqueque de garbanzo, ~€4) en el Vieux Nice y paseo hasta la Colline du Château para ver la bahía. Noche: bares del Port Lympia.',
+  d:[
+  'Playa y mercado: Cours Saleya temprano (flores y frutas), después un chapuzón desde las rocas en Coco Beach, el lugar de los locales. Tarde libre. Noche: música en vivo en Le Stockfish (fuerte los sábados).',
+  'Excursión en tren regional (~€4–5): Villefranche-sur-Mer para nadar en la Plage de la Darse, y después Mónaco, a 20 minutos. Si prefieren arte: Musée Matisse y Chagall en Cimiez. Cena: pan bagnat (sándwich niçois) y pizza para picnic en la playa.'
+  ]},
+ flo:{dorm:'Oltrarno (Santo Spirito, San Frediano), Sant’Ambrogio o Santa Croce.',
+  sup:'Conad, Coop y Carrefour Express. Comprá pasta artesanal, pesto, pecorino, cantucci (galletitas de almendra), Chianti desde €6 y aceite toscano.',
+  arr:'Llegada. Aperitivo en Piazza Santo Spirito, el centro social del Oltrarno: spritz y algo para picar en Pitta M’ingolli o vino en Il Santino. Cena en Trattoria la Casalinga.',
+  d:[
+  'Mañana: Uffizi con reserva o el Duomo temprano. Mediodía: schiacciata (pan toscano relleno) o un sándwich de lampredotto (mondongo) en el puesto de Porta Romana. Tarde: Mercato di Sant’Ambrogio, el mercado de los florentinos, y siesta. Atardecer: San Miniato al Monte, más tranquilo que Piazzale Michelangelo. Noche: Caffè degli Artigiani en Piazza della Passera.',
+  'Excursión: Siena o Lucca en tren o bus (~1h a 1h30, €8–10), o la playa de Viareggio si hace calor. Vuelta para la cena. Noche libre: bistecca a la fiorentina para compartir entre tres (se paga por kilo, ~€50–60 el kilo).'
+  ]},
+ ama:{dorm:'Base elegida: Meta di Sorrento, a una estación de tren (o 25 minutos caminando) de Sorrento, con playa propia y ~20% más barata. Alternativa: Sorrento (más barata, con tren a Nápoles y ferries a todos lados) o Minori y Maiori (pueblos de la costa, menos caros que Positano y Amalfi). Positano es la postal, pero cuesta el doble.',
+  sup:'Conad y Decò en Sorrento. Comprá limoncello, limones de Amalfi, colatura de alici (salsa de anchoas de Cetara) y taralli para la playa.',
+  arr:'Nápoles a Sorrento en ferry (~40 min) o en tren Circumvesuviana (~1h10, unos €5). Tarde de paseo por Sorrento y atardecer en la Villa Comunale, mirando el Vesubio. Cena: gnocchi alla sorrentina.',
+  d:['Día de costa: ferry temprano a Positano (playa Fornillo, más tranquila que la principal) y después a Amalfi. Subida a Ravello en bus para la vista desde Villa Rufolo. Picnic con cosas del súper para ahorrar, porque comer frente al mar es caro. Ojo: los ferries funcionan más o menos de abril a octubre; en noviembre se hace en bus SITA, más lento.']},
+ rom:{dorm:'Monti, Prati (tranquilo y seguro), Trastevere (lindo pero ruidoso) o Testaccio. Evitá los alrededores de Termini de noche.',
+  sup:'Conad, Carrefour Express y Pam. Comprá pasta seca de Gragnano, guanciale (para la carbonara), pecorino romano, café Lavazza o Kimbo, galletitas Mulino Bianco y limoncello.',
+  arr:'Llegada. Monti al atardecer: la gente se sienta en la fuente de Piazza Madonna dei Monti con una cerveza. Cena de supplì (croqueta de arroz frita, ~€2) y pizza al taglio.',
+  d:[
+  'Mañana: Coliseo y Foro con entrada reservada, muy temprano. Mediodía: Testaccio, con el Mercato di Testaccio (trapizzino y comida al paso) y el Monte Testaccio. Tarde: siesta. Noche: Trastevere, empezando en Bar San Calisto, el bar barato donde se mezclan los romanos. Después, blues en Big Mama.',
+  'Mañana: Vaticano con reserva (es gratis el último domingo de cada mes, con mucha fila). Pizza al taglio en Pizzarium. Tarde libre: compras en Via del Corso y Monti. Helado en Fatamorgana o Giolitti. Noche: Pigneto, la calle peatonal con bares de vino natural y murales, o San Lorenzo con los estudiantes.',
+  'Día verde: bici por la Via Appia Antica desde el Parco della Caffarella, con picnic bajo los pinos. Tarde: Ostiense y Garbatella, por los murales y el Gazometro. Noche de despedida: carbonara o cacio e pepe en una trattoria de Testaccio y atardecer sobre el Tíber desde el Ponte Testaccio.'
+  ]},
+ nap:{dorm:'Centro Storico entre Via Toledo y Via Duomo (Spaccanapoli, Via dei Tribunali, cerca de Napoli Sotterranea), o Chiaia y Vomero, más tranquilos. Evitá del lado este de Via Duomo hacia Porta Capuana, Forcella y la estación Garibaldi.',
+  sup:'Conad, Decò y Carrefour. Comprá pasta de Gragnano, tomates San Marzano, taralli, café Kimbo, limoncello de Sorrento y mozzarella di bufala para comer en el día (no viaja).',
+  arr:'Llegada. Via dei Tribunali en el Centro Storico: la primera pizza napolitana (~€5–8) y una pizza frita para probar. Caminata por Spaccanapoli de noche.',
+  d:[
+  'Mañana: Quartieri Spagnoli y el mural de Maradona en Largo Maradona. Café al paso, como los napolitanos. Tarde: barrio Sanità, con las catacumbas de San Gennaro (visita guiada) y pizza en el barrio. Noche: aperitivo en Chiaia, donde sale la gente de la ciudad.',
+  'Excursión a la Costa Amalfitana: bus SITA o ferry a Positano y Amalfi (temprano, para evitar filas). Playa si es verano o septiembre. Vuelta en ferry al atardecer.',
+  'Mañana: Pompeya con el tren Circumvesuviana (~40 min). Tarde libre en Nápoles: Vomero en funicular, con helado en Piazza Vanvitelli. Atardecer en el Lungomare y el Castel dell’Ovo.',
+  'Día de isla: ferry a Procida (~40 min), menos turística que Capri. Playa, limones y pescado. O, si llueve, el Museo Arqueológico, que tiene lo mejor de Pompeya. Noche de despedida: sfogliatella (masa hojaldrada con ricota) y última pizza.'
+  ]}
+};
+const DET=[
+ {t:'Salida de Mendoza',c:'mad',h:[
+  ['05:30','Al aeropuerto de Mendoza (El Plumerillo), 1h30 antes del vuelo de cabotaje.','tr'],
+  ['07:00','Vuelo Mendoza → Ezeiza, ~1h50, en el mismo pasaje que el internacional: la valija se despacha directo a Madrid. Si el vuelo llega a Aeroparque, hay que cruzar a Ezeiza (~1h a 1h30); por eso conviene uno que llegue a Ezeiza.','tr'],
+  ['09:00','Conexión en Ezeiza: dejen al menos 3 a 4 horas entre vuelos.','tr'],
+  ['13:00','Vuelo directo Buenos Aires → Madrid, unas 12h30. España está 5 horas adelante de Argentina (4 en noviembre). Duerman lo más que puedan.','tr']]},
+ {t:'Madrid: llegada y centro histórico',c:'mad',h:[
+  ['07:00','Llegada a Barajas. Migraciones, valijas y salida: ~1 hora.','tr'],
+  ['08:30','Bus Exprés Aeropuerto (€5, 40 min) o metro hasta el alojamiento. Dejan las valijas; el check-in suele ser a las 15.','tr'],
+  ['09:30','Churros con chocolate en la Chocolatería San Ginés (abierta desde 1894).','co'],
+  ['10:30','Puerta del Sol, Plaza Mayor, Palacio Real (por fuera) y Catedral de la Almudena, todo caminando.','ic'],
+  ['13:30','Bocadillo de calamares en Bar La Campana, junto a la Plaza Mayor (~€5).','co'],
+  ['15:00','Check-in y siesta larga: el primer día pega el cambio de horario.','li'],
+  ['19:30','Atardecer en el Templo de Debod, un templo egipcio de verdad en un parque donde va la gente del barrio.','lo'],
+  ['21:30','Cañas y tapas por la Cava Baja, en La Latina.','lo']]},
+ {t:'Madrid: Retiro, Prado y Malasaña',c:'mad',h:[
+  ['09:30','Parque del Retiro: Palacio de Cristal y el estanque (alquiler de bote ~€6). Salida por la Puerta de Alcalá.','ic'],
+  ['12:00','Paseo por el barrio de Salamanca y vermut en un bar de barrio.','lo'],
+  ['14:00','Menú del día (entrada, principal, postre y bebida por ~€14–16).','co'],
+  ['15:30','Tiempo libre o siesta.','li'],
+  ['18:00','Museo del Prado gratis (lunes a sábado de 18 a 20, domingos de 17 a 19): Las Meninas, Goya y El Bosco. Lleguen 30 minutos antes por la fila.','ic'],
+  ['20:30','Gran Vía y la azotea del Círculo de Bellas Artes (~€5) para ver la ciudad de noche.','ic'],
+  ['22:00','Malasaña: Plaza del Dos de Mayo y jazz en vivo en Café Central (mirar la agenda).','lo']]},
+ {t:'Madrid: Rastro o Lavapiés, y flamenco',c:'mad',h:[
+  ['10:00','Si cae domingo: El Rastro (mercado de pulgas) y después vermut en La Latina, el ritual madrileño. Otro día: Mercado de San Fernando, en Lavapiés.','lo'],
+  ['13:30','Almuerzo de tapas por Lavapiés (comida de todo el mundo, barata).','co'],
+  ['15:30','Tarde libre: compras en la calle Fuencarral o Gran Vía.','li'],
+  ['19:00','Museo Reina Sofía (el Guernica), gratis de 19 a 21 los lunes y de miércoles a sábado.','ic'],
+  ['21:30','Flamenco en Sala Juglar, en Lavapiés, o bares del barrio. Antes de dormir, armen las valijas.','lo']]},
+ {t:'Madrid → Porto',c:'opo',tr:true,h:[
+  ['09:00','Desayuno y última vuelta por el barrio. Compras del súper para el viaje.','li'],
+  ['11:00','Salen al aeropuerto: metro o bus (~40 min). Estén 2 horas antes del vuelo.','tr'],
+  ['13:30','Vuelo low cost Madrid → Porto, 1h15 (€30–80 más valija). Portugal tiene 1 hora menos: llegan ~13:45, hora local.','tr'],
+  ['14:30','Metro línea E del aeropuerto al centro (~30 min, ~€2,50). Check-in.','tr'],
+  ['16:30','Estación de São Bento (gratis, con paredes de azulejos), Torre dos Clérigos y la Livraria Lello (entrada paga, reservar).','ic'],
+  ['19:30','Atardecer en el Jardim das Virtudes o el Miradouro da Vitória.','lo'],
+  ['21:00','Primera francesinha (sándwich gratinado con salsa de cerveza) en Bonfim.','co']]},
+ {t:'Porto: Ribeira, vino y mar',c:'opo',h:[
+  ['09:30','Mercado do Bolhão para desayunar y comprar fruta.','lo'],
+  ['10:30','Bajada a la Ribeira y cruce del puente Dom Luís I por arriba a Vila Nova de Gaia.','ic'],
+  ['11:30','Cata en una bodega de vino de Oporto (~€15–25 con visita).','ic'],
+  ['13:30','Almuerzo: sándwich de pernil en Casa Guedes.','co'],
+  ['15:00','Tiempo libre o siesta.','li'],
+  ['17:30','Tranvía 1 o bus 500 a Foz do Douro, atardecer frente al mar y caminata hasta Matosinhos.','lo'],
+  ['20:30','Pescado a la parrilla en Matosinhos (~€15).','co'],
+  ['22:30','Salida por la calle Galerias de Paris, o cerveza artesanal en Letraria.','lo']]},
+ {t:'Porto → París',c:'par',tr:true,h:[
+  ['09:00','Iglesia do Carmo (azulejos por fuera) y café en la Baixa.','ic'],
+  ['11:30','Metro al aeropuerto. Estén 2 horas antes.','tr'],
+  ['14:00','Vuelo Porto → París, 2h. Francia tiene 1 hora más: llegan ~17:00, hora local.','tr'],
+  ['17:30','RER B o bus al centro (~45–60 min, ~€13). Check-in.','tr'],
+  ['20:00','Picnic del súper a la orilla del Canal Saint-Martin, como hacen los parisinos.','lo'],
+  ['22:00','Torre Eiffel iluminada desde el Trocadéro: brilla 5 minutos al principio de cada hora.','ic']]},
+ {t:'París: Eiffel, Louvre y Campos Elíseos',c:'par',h:[
+  ['09:00','Subida a la Torre Eiffel con entrada reservada (~€15–36 según el piso y si suben por escalera o ascensor).','ic'],
+  ['11:00','Caminata por el Sena: Los Inválidos (por fuera) y el puente Alejandro III.','ic'],
+  ['12:30','Almuerzo rápido: sándwich de baguette o crêpe.','co'],
+  ['13:30','Museo del Louvre con entrada reservada (€32 para no europeos desde 2026): la Mona Lisa, la Venus de Milo y la Victoria de Samotracia. Calculen 3 horas.','ic'],
+  ['17:00','Jardín de las Tullerías, Plaza de la Concordia y Campos Elíseos hasta el Arco del Triunfo. Atardecer desde su terraza.','ic'],
+  ['20:30','Cena en el Marais: falafel de la rue des Rosiers y paseo por la Place des Vosges.','lo'],
+  ['22:30','Jazz en Caveau de la Huchette (Barrio Latino, desde 1946).','lo']]},
+ {t:'París → Nápoles',c:'nap',tr:true,h:[
+  ['08:00','Montmartre temprano, antes de la gente: Sacré-Cœur y Place du Tertre.','ic'],
+  ['10:00','Notre-Dame (reabierta, entrada gratis) y la Île de la Cité.','ic'],
+  ['12:00','Croissant y sándwich en una boulangerie. Buscan las valijas.','co'],
+  ['13:30','Al aeropuerto (Orly o Charles de Gaulle, ~1 hora). Estén 2 horas antes.','tr'],
+  ['16:30','Vuelo París → Nápoles, 2h15. Mismo horario que Francia.','tr'],
+  ['19:15','Alibus al centro (~€5, 20–30 min). Check-in.','tr'],
+  ['21:00','Primera pizza napolitana en Via dei Tribunali (~€5–8) y paseo de noche por Spaccanapoli.','co']]},
+ {t:'Nápoles: centro, Maradona y el mar',c:'nap',h:[
+  ['09:00','Café al paso en la barra y sfogliatella (masa hojaldrada con ricota), como los napolitanos.','co'],
+  ['09:30','Capilla Sansevero, con el Cristo Velado (reservar, ~€10).','ic'],
+  ['11:00','Nápoles Subterránea: túneles griegos y romanos bajo la ciudad (~€12–15, 1h30).','ic'],
+  ['13:00','Pizza frita para almorzar (~€3–5).','co'],
+  ['14:30','Quartieri Spagnoli y el mural de Maradona en Largo Maradona.','lo'],
+  ['16:00','Via Toledo, Galería Umberto I, Plaza del Plebiscito y café en el histórico Gambrinus.','ic'],
+  ['18:30','Lungomare y Castel dell’Ovo al atardecer, con el Vesubio de fondo.','ic'],
+  ['21:00','Aperitivo en Chiaia, donde sale la gente de la ciudad.','lo']]},
+ {t:'Nápoles → Pompeya → Sorrento',c:'ama',tr:true,h:[
+  ['08:30','Check-out y tren Circumvesuviana a Pompei Scavi (~35 min, ~€3–4). Es la misma línea que sigue a Sorrento.','tr'],
+  ['09:15','Ruinas de Pompeya (~€18–22, 3 horas). Hay guardaequipaje en la entrada; confirmen el tamaño permitido antes. Lleven agua y gorra.','ic'],
+  ['13:00','Almuerzo en el pueblo de Pompei.','co'],
+  ['14:30','Circumvesuviana a Meta (~30 min). Check-in.','tr'],
+  ['17:00','Paseo por el Corso Italia y las calles con limoneros.','li'],
+  ['19:00','Atardecer en la Villa Comunale de Sorrento, frente al Vesubio.','lo'],
+  ['21:00','Cena: gnocchi alla sorrentina y un limoncello.','co']]},
+ {t:'Costa Amalfitana: Positano, Amalfi y Ravello',c:'ama',h:[
+  ['08:00','Tren o caminata de Meta al puerto de Sorrento, y ferry a Positano (~40 min, ~€20–25). Funcionan aproximadamente de abril a octubre.','tr'],
+  ['09:30','Positano: las casitas de colores, y playa en Fornillo, más tranquila que la principal.','ic'],
+  ['13:00','Ferry a Amalfi (~25 min). Almuerzo con picnic del súper para ahorrar: comer frente al mar es caro.','co'],
+  ['14:30','Catedral de Amalfi y las callecitas de atrás.','ic'],
+  ['15:30','Bus SITA a Ravello (~25 min) y los jardines de Villa Rufolo, con la mejor vista de la costa.','ic'],
+  ['18:00','Vuelta a Sorrento en ferry o bus (los últimos ferries salen alrededor de las 18–19; chequeen el horario).','tr'],
+  ['21:00','Cena tranquila en Sorrento.','co']]},
+ {t:'Sorrento → Roma',c:'rom',tr:true,h:[
+  ['09:00','Mañana libre: chapuzón en la playa de Meta (Lido Marinella) o en los Bagni Regina Giovanna, una pileta natural entre ruinas, gratis.','lo'],
+  ['11:30','Check-out y Circumvesuviana desde Meta.','tr'],
+  ['12:00','Circumvesuviana Sorrento → Nápoles (1h10) y tren Frecciarossa o Italo a Roma (1h10, €10–40). En total, ~3 horas con el cambio.','tr'],
+  ['16:00','Llegada a Roma Termini, check-in en Monti.','tr'],
+  ['17:30','Fontana di Trevi (tiren la moneda), el Panteón (~€5) y Piazza Navona al atardecer.','ic'],
+  ['19:30','Helado en Giolitti, cerca del Panteón.','co'],
+  ['21:00','Cena en Trastevere y después Bar San Calisto, el bar barato donde se mezclan los romanos.','lo']]},
+ {t:'Roma: Coliseo y Testaccio',c:'rom',h:[
+  ['08:30','Coliseo, Foro Romano y Palatino con entrada reservada (~€18). Calculen 3 a 4 horas.','ic'],
+  ['12:30','Almuerzo en el Mercato di Testaccio: trapizzino y comida al paso.','lo'],
+  ['14:30','Siesta o tiempo libre.','li'],
+  ['17:00','Circo Máximo, el Jardín de los Naranjos en el Aventino y la cerradura de los Caballeros de Malta, que enmarca la cúpula de San Pedro.','ic'],
+  ['19:30','Aperitivo en Pigneto, la calle peatonal con bares de vino natural y murales.','lo'],
+  ['21:30','Carbonara o cacio e pepe en una trattoria de Testaccio.','co']]},
+ {t:'Roma: Vaticano y vuelta a casa',c:'rom',tr:true,h:[
+  ['08:00','Museos Vaticanos y la Capilla Sixtina con entrada reservada (~€25), y la Basílica de San Pedro (gratis).','ic'],
+  ['12:30','Pizza al taglio en Pizzarium, a 5 minutos del Vaticano.','co'],
+  ['14:00','Castel Sant’Angelo (por fuera), Plaza de España y últimas compras por Via del Corso.','ic'],
+  ['17:00','Buscan las valijas y toman el Leonardo Express de Termini a Fiumicino (32 min, ~€14).','tr'],
+  ['18:30','Lleguen a Fiumicino 3 horas antes del vuelo.','tr'],
+  ['21:30','Vuelo directo Roma → Buenos Aires, unas 13h30.','tr']]},
+ {t:'Llegada a Mendoza',c:'rom',h:[
+  ['07:00','Llegada a Ezeiza: migraciones y aduana (~1 hora).','tr'],
+  ['10:00','Vuelo de conexión Ezeiza → Mendoza, ~2h. Llegada a casa a la tarde. Fin del viaje.','tr']]}
+];
+// Comidas por persona: [económico, medio, cómodo] en euros
+const FOOD={
+ mad:[[3,5,9],[9,16,30],[3,6,10],[10,22,40]],
+ opo:[[2.5,4,8],[8,12,25],[2,4,8],[9,18,35]],
+ par:[[3,6,12],[9,20,38],[3,6,12],[12,28,55]],
+ nap:[[2.5,3.5,7],[6,12,25],[2,4,7],[8,18,35]],
+ ama:[[3,5,10],[9,20,40],[3,5,10],[12,28,50]],
+ rom:[[2.5,4,8],[7,15,30],[2.5,5,9],[10,25,45]]
+};
+const MEALS=[['Desayuno','en casa con cosas del súper','café con leche y algo dulce en un bar','desayuno completo en café'],
+ ['Almuerzo','al paso: bocadillo, pizza o sándwich','menú del día o plato en trattoria, con bebida','restaurante'],
+ ['Merienda y snacks','fruta o algo del súper','café, helado o una caña','café y pastelería'],
+ ['Cena','compras del súper o pizza para llevar','restaurante simple o tapas, con una bebida','restaurante bueno con vino']];
+// Gastos del día: [concepto, económico, medio, cómodo]
+const COST=[
+ {x:[['Traslado al aeropuerto de Mendoza (en auto propio)',0,0,0],['Comida en Ezeiza durante la conexión (en Mendoza salen comidos)',10,15,25]]},
+ {f:'mad',a:'mad',x:[['Bus Exprés Aeropuerto',5,5,5],['Metro y bus',3,4,10],['Cañas y tapas de noche',0,8,15]]},
+ {f:'mad',a:'mad',x:[['Bote en el Retiro (compartido)',0,2,2],['Museo del Prado (gratis de 18 a 20)',0,0,0],['Azotea del Círculo de Bellas Artes',0,5,5],['Jazz en Café Central',0,15,22],['Metro',3,4,10]]},
+ {f:'mad',a:'mad',x:[['Museo Reina Sofía (gratis de 19 a 21)',0,0,0],['Flamenco en Sala Juglar',0,12,25],['Tour del Bernabéu (solo en cómodo)',0,0,35],['Metro',3,4,10]]},
+ {f:'opo',a:'opo',x:[['Metro al aeropuerto de Madrid',5,5,5],['Vuelo Madrid → Porto',30,50,80],['Valija despachada',0,20,40],['Metro aeropuerto de Porto → centro',3,3,3],['Livraria Lello',0,10,16],['Torre dos Clérigos',0,8,10]]},
+ {f:'opo',a:'opo',x:[['Cata de vino de Oporto',0,15,30],['Tranvía o bus a Foz y vuelta',4,6,10],['Cervezas de noche',0,8,15]]},
+ {f:'par',a:'par',x:[['Metro al aeropuerto de Porto',3,3,3],['Vuelo Porto → París',40,65,100],['Valija despachada',0,20,40],['RER B o bus al centro',14,14,14],['Metro',3,5,8]]},
+ {f:'par',a:'par',x:[['Torre Eiffel (económico: escalera al 2º piso)',15,25,36],['Museo del Louvre',32,32,32],['Terraza del Arco del Triunfo',0,16,22],['Jazz en Caveau de la Huchette',0,15,20],['Metro',8,10,15]]},
+ {f:'nap',a:'nap',x:[['Notre-Dame (gratis)',0,0,0],['Sainte-Chapelle (solo en cómodo)',0,0,22],['Tren al aeropuerto de París',12,12,14],['Vuelo París → Nápoles',45,75,120],['Valija despachada',0,20,40],['Alibus aeropuerto → centro',5,5,5]]},
+ {f:'nap',a:'nap',x:[['Capilla Sansevero',10,10,13],['Nápoles Subterránea',0,15,15],['Metro y funicular',3,4,8],['Aperitivo en Chiaia',0,8,15]]},
+ {f:'ama',a:'ama',x:[['Circumvesuviana Nápoles → Pompeya → Sorrento',7,7,7],['Ruinas de Pompeya',22,22,22],['Guardaequipaje',0,5,5]]},
+ {f:'ama',a:'ama',x:[['Ferry Sorrento → Positano',22,22,22],['Ferry Positano → Amalfi',12,12,12],['Bus a Ravello, ida y vuelta',5,5,5],['Villa Rufolo',0,9,9],['Vuelta a Sorrento',5,12,22],['Playa Fornillo con toalla propia',0,0,0],['Reposera (solo en cómodo)',0,0,25]]},
+ {f:'rom',a:'rom',x:[['Circumvesuviana Sorrento → Nápoles',5,5,5],['Tren Nápoles → Roma',12,25,40],['Panteón',5,5,5],['Metro y bus',2,4,10],['Tragos en Trastevere',0,8,15]]},
+ {f:'rom',a:'rom',x:[['Coliseo, Foro y Palatino',18,18,24],['Metro y bus',3,4,10],['Aperitivo en Pigneto',0,10,15]]},
+ {f:'rom',x:[['Museos Vaticanos y Capilla Sixtina',25,25,35],['Valijas guardadas en el alojamiento',0,0,0],['Metro y bus',2,4,10],['Leonardo Express a Fiumicino',14,14,14],['Comida en el aeropuerto',8,15,25]]},
+ {x:[['Comida en Ezeiza durante la conexión',8,15,25],['Traslado del aeropuerto de Mendoza a casa (en auto propio)',0,0,0]]}
+];
+const PAD=1.15;
+const dayCost=(i,sid,t)=>{if(t===undefined)t=st.t;const c=COST[i],ss=S.find(x=>x.id===(sid||st.s));let it=[];
+ if(c.a){const k=C[c.a];it.push([(k.real?'Alojamiento por persona ('+k.real+')':'Alojamiento por persona (con tasa turística)'),Math.round(k.L[t]*ss.lm/3+k.tx[t]),'al'])}
+ if(c.f)FOOD[c.f].forEach((v,j)=>it.push([MEALS[j][0]+': '+MEALS[j][t+1],v[t],'co']));
+ c.x.forEach(v=>it.push([v[0],v[t+1],'ac']));
+ const tot=it.reduce((a,v)=>a+v[1],0);return {it,tot,mx:Math.ceil(tot*PAD)}};
+const P={lis:'Portugal',opo:'Portugal',mad:'España',bcn:'España',par:'Francia',nce:'Francia',rom:'Italia',flo:'Italia',nap:'Italia',ama:'Italia'};
+const S=[
+ {id:'ago',n:'Fin de agosto',lm:1.05,dm:1,
+  sc:{Clima:.6,Gente:.2,Precio:.3,Playa:1},
+  t:'Madrid y Roma 31°C, París 24°C, mar a 25°C',
+  pros:['Playa garantizada (Barcelona, Niza, Nápoles, Lisboa)','Noches largas y terrazas llenas'],
+  cons:['Calor fuerte en Madrid y Roma','Muchos locales de vacaciones: bares y restós de barrio cerrados hasta fin de mes','Precios de temporada alta'],
+  ev:['Festival de Cine de Venecia (fin ago–inicio sep)','Bienal de Arte de Venecia 2027 (años impares)']},
+ {id:'sep',n:'Septiembre',lm:1,dm:1,
+  sc:{Clima:1,Gente:.45,Precio:.45,Playa:.8},
+  t:'Madrid 26°C, Roma 27°C, París 21°C, mar a 24°C',
+  pros:['El mejor clima del año para caminar','Todavía hay playa','La ciudad vuelve a la rutina: se ve la vida local'],
+  cons:['Muy demandado: reservar con 6+ meses','Semana de la moda de París a fin de mes sube hoteles'],
+  ev:['Jornadas del Patrimonio en Francia (3er finde): edificios y museos gratis','La Mercè en Barcelona (~24 sep): conciertos gratis en la calle','Vendimia en toda Italia y Portugal']},
+ {id:'nov',n:'Principios de noviembre',lm:.72,dm:.95,
+  sc:{Clima:.35,Gente:.9,Precio:.9,Playa:0},
+  t:'Madrid 15°C, Roma 18°C, París 11°C, lluvias más frecuentes',
+  pros:['Alojamiento ~25–30% más barato','Museos sin filas','Temporada de bares y conciertos en sala'],
+  cons:['Sin playa','Días cortos (en París oscurece ~17:15)','Web Summit en Lisboa (principios de nov) dispara precios allá'],
+  ev:['JAZZMADRID (noviembre)','San Martín: castañas y vino nuevo en Portugal (11 nov)','Temporada de trufas y vino nuevo en Italia']}
+];
+const T=[
+ {n:'Económico',d:40,ex:70,inc:['Departamento simple o habitación triple, barrio seguro pero no el más céntrico','Desayuno y una comida con compras del súper; la otra en menú del día, pizza al corte, bocadillos','Transporte público y caminar','Museos en días gratis y una entrada paga cada 2 días']},
+ {n:'Medio',d:70,ex:90,inc:['Airbnb de 2 dormitorios o hotel 3★ bien ubicado','Una comida afuera por día y bares a la noche','Una actividad o entrada paga por día','Algún taxi o Uber a la noche']},
+ {n:'Cómodo',d:115,ex:120,inc:['Hotel 4★ con 2 habitaciones (una doble, una simple)','Almuerzo y cena afuera, con algún restaurante bueno','Tours o experiencias pagas (clase de cocina, vinos)','Taxis cuando haga falta']}
+];
+const R=[
+ {id:'r1',n:'Opción 1: Las cuatro capitales',tag:'Con Portugal',best:'sep',
+  c:[['lis',3],['mad',3],['par',3],['rom',4]],
+  l:[['lis','mad','Avión','1h15',40,90,'Bus nocturno ~9h, €30–50'],['mad','par','Avión','2h',45,110,'Tren vía Barcelona ~10h, €90–180'],['par','rom','Avión','2h',45,110,'Tren vía Milán ~11h, €70–150']],
+  p:'Los cuatro países, cada ciudad con tiempo. Ideal si es el primer viaje.',k:'3 tramos en avión: madrugones y valijas pagas.'},
+ {id:'r2',n:'Opción 2: Todo en tren',tag:'Sin aviones',best:'sep',
+  c:[['mad',3],['bcn',3],['par',3],['rom',4]],
+  l:[['mad','bcn','Tren AVE / Iryo / Ouigo','2h30',20,60,''],['bcn','par','Tren directo TGV','6h30',40,130,''],['par','rom','Tren vía Milán (Frecciarossa + Italo)','10h30',70,150,'Avión 2h, €45–110']],
+  p:'Ves el paisaje, centro a centro, sin aeropuertos. Barcelona suma playa.',k:'Sin Portugal. Un día entero de tren París–Roma (o cortarlo con una noche en Milán).'},
+ {id:'r3',n:'Opción 3: Atlántico y Mediterráneo',tag:'Con Portugal y playa',best:'sep',
+  c:[['opo',3],['bcn',3],['par',3],['rom',4]],
+  l:[['opo','bcn','Avión','1h45',40,100,''],['bcn','par','Tren directo TGV','6h30',40,130,'Avión 2h, €40–100'],['par','rom','Avión','2h',45,110,'Tren vía Milán ~11h, €70–150']],
+  p:'Porto (vino, mar y precios bajos), Barcelona con playa, París y Roma. Dos ciudades con costa para agosto o septiembre.',k:'Porto–Barcelona es solo en avión.'},
+ {id:'r4',n:'Opción 4: Madrid, Porto, París y el sur de Italia',tag:'Con Costa Amalfitana',best:'sep',
+  c:[['mad',3],['opo',2],['par',2],['nap',2],['ama',2],['rom',2]],
+  l:[['mad','opo','Avión','1h15',30,80,'Bus nocturno ~9h'],['opo','par','Avión','2h',40,100,''],['par','nap','Avión','2h15',45,120,''],['nap','ama','Ferry o tren Circumvesuviana','40 min a 1h10',5,25,''],['ama','rom','Ferry a Salerno + tren a Roma','2h30 a 3h',25,60,'Bus a Nápoles + tren']],
+  p:'Entran por Madrid con vuelo directo, siguen a Porto y París, y después el sur de Italia: Nápoles, dos noches en la Costa Amalfitana y cierre en Roma, que tiene los mejores vuelos de vuelta.',k:'Seis paradas: París y Roma quedan en un solo día completo cada una. La costa es la parte más cara.'}
+];
+const st={s:'sep',r:'r4',t:1,fx:1.08};
+try{Object.assign(st,JSON.parse(localStorage.getItem('vale27')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const fmtE=v=>'€'+Math.round(v).toLocaleString('es-AR');
+const fmtU=v=>'USD '+Math.round(v*st.fx).toLocaleString('es-AR');
+const save=()=>{try{localStorage.setItem('vale27',JSON.stringify(st))}catch(e){}};
+const countries=r=>[...new Set(r.c.map(x=>P[x[0]]))].join(', ');
+const TRN=/^(Vuelo|Tren|Ferry|Circumvesuviana|Valija|RER|Alibus|Metro al aeropuerto|Metro aeropuerto|Bus Exprés|Leonardo|Vuelta a Sorrento)/;
+const calc4=(r,s,t)=>{const tt=T[t],by={};let legs=0,ex=tt.ex;
+ COST.forEach((c,i)=>{dayCost(i,s,t).it.forEach(v=>{const val=v[1];
+  if(v[2]==='al'){const o=by[c.a]||(by[c.a]={lod:0,day:0,n:0});o.lod+=val;o.n++;return}
+  if(TRN.test(v[0]))legs+=val;else if(!c.a)ex+=val;else{(by[c.a]||(by[c.a]={lod:0,day:0,n:0})).day+=val}})});
+ const rows=r.c.map(([k,n])=>{const o=by[k]||{lod:0,day:0};return {k,n,c:C[k],lod:o.lod,day:o.day,tax:0,lt:o.lod/n*3,sum:o.lod+o.day}});
+ const tot=rows.reduce((a,x)=>a+x.sum,0)+legs+ex;
+ return {rows,legs,tot,mx:Math.ceil(tot*PAD),ex,nights:13,det:true}};
+const calc=(r,s,t)=>{if(r.id==='r4')return calc4(r,s,t);
+ const ss=S.find(x=>x.id===s),tt=T[t];
+ const rows=r.c.map(([k,n])=>{const c=C[k];
+  const lod=c.L[t]*ss.lm*n/3,day=tt.d*c.i*ss.dm*n,tax=c.tx[t]*n;
+  return {k,n,c,lod,day,tax,lt:c.L[t]*ss.lm,sum:lod+day+tax}});
+ const legs=r.l.reduce((a,l)=>a+(l[4]+l[5])/2,0);
+ const tot=rows.reduce((a,x)=>a+x.sum,0)+legs+tt.ex;
+ return {rows,legs,tot,ex:tt.ex,nights:r.c.reduce((a,x)=>a+x[1],0)}};
+const seg=(el,items,cur,cb)=>{$(el).innerHTML=items.map(i=>`<button type="button" data-v="${i.v}" aria-pressed="${String(i.v)===String(cur)}">${i.n}</button>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('button');if(b)cb(b.dataset.v)}};
+const proj=(x,y)=>[(x+10.5)*22.5,(50-y)*29.5];
+function drawMap(r){
+ const svg=$('map');let h='';
+ const lab=[['PORTUGAL',-8.3,39.9],['ESPAÑA',-4.3,39.0],['FRANCIA',2.2,46.6],['ITALIA',12.4,43.0]];
+ h+=lab.map(([t,x,y])=>{const[p,q]=proj(x,y);return `<text x="${p}" y="${q}" font-size="13" font-weight="700" fill="currentColor" opacity=".22" text-anchor="middle" letter-spacing="2">${t}</text>`}).join('');
+ r.l.forEach(l=>{const[a,b]=proj(C[l[0]].x,C[l[0]].y),[c,d]=proj(C[l[1]].x,C[l[1]].y);const air=l[2].startsWith('Avión');
+  const mx=(a+c)/2,my=(b+d)/2-(air?40:12);
+  h+=`<path d="M${a} ${b} Q${mx} ${my} ${c} ${d}" fill="none" stroke="${air?'#e2412b':'#1f47c9'}" stroke-width="3.5" ${air?'stroke-dasharray="7 6"':''} stroke-linecap="round"/>`});
+ const on=new Set(r.c.map(x=>x[0]));
+ Object.entries(C).forEach(([k,c])=>{const[x,y]=proj(c.x,c.y),o=on.has(k);
+  const n=o?r.c.find(z=>z[0]===k)[1]:0,i=o?r.c.findIndex(z=>z[0]===k)+1:0;
+  h+=o?`<circle cx="${x}" cy="${y}" r="15" fill="#1f47c9" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+5}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">${i}</text><text x="${k==='nap'?x-20:k==='ama'?x+16:x}" y="${k==='rom'?y-22:k==='nap'?y+5:y+33}" font-size="15" font-weight="700" fill="currentColor" text-anchor="${k==='nap'?'end':k==='ama'?'end':'middle'}">${c.n} · ${n}n</text>`
+   :`<circle cx="${x}" cy="${y}" r="4" fill="currentColor" opacity=".35"/><text x="${x+7}" y="${y+4}" font-size="12" fill="currentColor" opacity=".5">${c.n}</text>`});
+ svg.innerHTML=h;
+ $('mapNote').innerHTML='<span style="color:#1f47c9;font-weight:700">—</span> tren &nbsp; <span style="color:#e2412b;font-weight:700">- -</span> avión low cost &nbsp;·&nbsp; n = noches';
+}
+const money=i=>{const c=dayCost(i);if(!c.it.length)return '<div></div>';
+ return `<div class="money"><div class="mt">Gasto por persona, nivel ${T[st.t].n.toLowerCase()}</div>${c.it.map(v=>`<div class="mi"><span>${v[0]}</span><b>${v[1]===0?'€0':'€'+(Math.round(v[1]*10)/10).toLocaleString('es-AR')}</b></div>`).join('')}<div class="mtot"><span>Total del día</span><b>€${Math.round(c.tot)}–${c.mx}</b></div><div class="mute" style="text-align:end">USD ${Math.round(c.tot*st.fx)}–${Math.round(c.mx*st.fx)} · los tres: €${Math.round(c.tot*3)}–${c.mx*3}</div></div>`};
+const tripSum=()=>{const r4=R.find(x=>x.id==='r4'),fm=1200,fx=1800,ss=S.find(x=>x.id===st.s);
+ const tiers=T.map((x,t)=>{const k=calc4(r4,st.s,t);return {n:x.n,mn:Math.round(k.tot),mx:k.mx,t}});
+ const sel=tiers[st.t];
+ return `<div class="big" style="margin-top:12px"><div class="mute">Opción 4 por persona en ${ss.n.toLowerCase()}, los 16 días: alojamiento, comidas, entradas, traslados, seguro y eSIM. El rango suma un 15% de colchón por gastos que no se ven venir.</div>
+ <div class="g3" style="margin-top:10px">${tiers.map(x=>`<div class="card ${x.t===st.t?'on':''}"><div class="mute">${x.n}</div><div style="font-family:Unbounded,sans-serif;font-size:22px">€${x.mn.toLocaleString('es-AR')}–${x.mx.toLocaleString('es-AR')}</div><div class="mute">USD ${Math.round(x.mn*st.fx).toLocaleString('es-AR')}–${Math.round(x.mx*st.fx).toLocaleString('es-AR')} sin vuelo</div><div><b>USD ${Math.round(x.mn*st.fx+fm).toLocaleString('es-AR')}–${Math.round(x.mx*st.fx+fx).toLocaleString('es-AR')}</b> con vuelo desde Mendoza</div></div>`).join('')}</div>
+ <p class="mute" style="margin:.6em 0 0">Elegí el nivel arriba de todo y cada día muestra su detalle. Económico: departamento simple, desayuno y cena con cosas del súper, solo entradas imprescindibles y viajar con carry on. Medio: Airbnb o hotel 3★, almuerzo y cena afuera en lugares simples, una salida por noche y una valija despachada. Cómodo: hotel 4★, restaurantes y todos los extras. Las entradas se cuentan en horario gratis cuando existe (Prado, Reina Sofía, Notre-Dame). No incluye compras ni souvenirs. Vuelo desde Mendoza: USD ${fm.toLocaleString('es-AR')}–${fx.toLocaleString('es-AR')}.</p></div>`};
+function render(){
+ const r=R.find(x=>x.id===st.r),k=calc(r,st.s,st.t),ss=S.find(x=>x.id===st.s);
+ seg('sSeason',S.map(s=>({v:s.id,n:s.n})),st.s,v=>{st.s=v;save();render()});
+ seg('sRoute',R.map((x,i)=>({v:x.id,n:'Opción '+(i+1)})),st.r,v=>{st.r=v;save();render()});
+ seg('sTier',T.map((x,i)=>({v:i,n:x.n})),st.t,v=>{st.t=+v;save();render()});
+ $('tEur').textContent=k.det?fmtE(k.tot)+'–'+fmtE(k.mx).slice(1):fmtE(k.tot);$('tUsd').textContent=(k.det?fmtU(k.tot)+'–'+Math.round(k.mx*st.fx).toLocaleString('es-AR'):fmtU(k.tot))+' por persona';
+ $('tDay').textContent=`${k.nights+3} días puerta a puerta (${k.nights+1} en Europa) · ${fmtE(k.tot*3)} / ${fmtU(k.tot*3)} entre los tres · ~${fmtE(k.tot/(k.nights+1))} por persona por día`;
+ const ag=4000,me=k.tot*st.fx,mx=Math.max(ag,me);
+ const diff=ag-me;
+ $('vs').innerHTML=`<div class="row"><span>Armado por ustedes</span><div class="bar"><i style="width:${me/mx*100}%"></i></div><b>${fmtU(k.tot)}</b></div>
+ <div class="row"><span>Paquete agencia</span><div class="bar"><i class="r" style="width:${ag/mx*100}%"></i></div><b>USD 4.000</b></div>
+ <p class="mute" style="margin:.6em 0 0">${diff>0?`Ahorran ~USD ${Math.round(diff).toLocaleString('es-AR')} por persona`:'En este nivel supera al paquete'}. Ninguno de los dos incluye el vuelo desde Argentina, así que la comparación es directa.</p>`;
+ // itinerario
+ $('iTabs').innerHTML=R.map((x,i)=>`<button type="button" data-v="${x.id}" aria-pressed="${x.id===st.r}">Opción ${i+1}</button>`).join('');
+ $('iHead').innerHTML=`<h3 style="font-size:22px;margin-top:14px">${r.n}</h3><p style="margin:.2em 0"><b>Países:</b> ${countries(r)} · <b>Ciudades:</b> ${r.c.map(([c,n])=>`${C[c].n} (${n} noches)`).join(' → ')}</p><p class="mute" style="margin:0">${ss.n} · nivel ${T[st.t].n.toLowerCase()} · ${fmtE(k.tot)} / ${fmtU(k.tot)} por persona</p>`;
+ let days=[{d:1,city:r.c[0][0],tr:'Mendoza → Ezeiza → '+C[r.c[0][0]].n+'.',txt:'Vuelo de Mendoza a Ezeiza a la mañana y conexión al vuelo a Europa. Duermen en el avión: llevá almohada de cuello, abrigo liviano y algo para comer.'}],d=2;
+ r.c.forEach(([ck,n],ci)=>{const g=G[ck];
+  const leg=ci>0?r.l[ci-1]:null;
+  days.push({d:d++,city:ck,tr:leg?`${leg[2]} ${C[leg[0]].n} → ${C[leg[1]].n}, ${leg[3]} (€${leg[4]}–${leg[5]} por persona). Salgan a media mañana y almuercen algo del súper en el viaje.`:'Llegada desde Argentina.',txt:g.arr,first:true});
+  for(let j=0;j<n-1;j++)days.push({d:d++,city:ck,txt:g.d[j]||g.d[g.d.length-1]});
+ });
+ days.push({d:d++,city:r.c[r.c.length-1][0],tr:'Vuelo de vuelta '+C[r.c[r.c.length-1][0]].n+' → Buenos Aires (noche).',txt:'Último día: dejan el alojamiento a la mañana, guardan las valijas (en el mismo alojamiento o en un guardaequipaje) y aprovechan el día para las últimas compras del súper. Los directos de vuelta suelen salir a la noche: al aeropuerto con 3 horas de margen.'});
+ days.push({d:d,city:r.c[r.c.length-1][0],tr:'Ezeiza → Mendoza.',txt:'Llegan a Ezeiza a la mañana y toman el vuelo de conexión a Mendoza. Fin del viaje.'});
+ if(r.id==='r4'){let prev='';const TG={ic:['Clásico','b'],lo:['De locales',''],co:['Comida','g'],tr:['Traslado','r'],li:['Libre','g']};
+  $('iDays').innerHTML=tripSum()+'<p class="mute" style="margin:6px 0 0">Horarios orientativos. Las etiquetas marcan qué es clásico (lo que no se pueden perder), qué es de locales, comida, traslados y tiempo libre. La Torre de Pisa no entra en esta ruta: queda a 3 horas de Roma.</p>'+DET.map((x,i)=>{const band=i>0&&i<DET.length-1&&x.c!==prev;if(i>0)prev=x.c;const g=G[x.c];
+  return `${band?`<div class="cityband"><h3>${C[x.c].n}, ${P[x.c]}</h3><p class="mute" style="margin:0"><b>Dónde dormir:</b> ${g.dorm}</p><p class="mute" style="margin:.2em 0 0"><b>Supermercado:</b> ${g.sup}</p></div>`:''}<div class="day d3"><div class="dn">Día ${i+1}</div><div><h3 style="margin:0 0 6px">${x.t}</h3>${x.h.map(([h,t,k])=>`<div class="hr"><b>${h}</b><span>${t}</span><span class="tag ${TG[k][1]}">${TG[k][0]}</span></div>`).join('')}</div>${money(i)}</div>`}).join('');
+ } else
+ $('iDays').innerHTML=days.map(x=>{const c=C[x.city],g=G[x.city];return `${x.first?`<div class="cityband"><h3>${c.n}, ${P[x.city]}</h3><p class="mute" style="margin:0"><b>Dónde dormir:</b> ${g.dorm}</p><p class="mute" style="margin:.2em 0 0"><b>Supermercado:</b> ${g.sup}</p></div>`:''}
+ <div class="day"><div class="dn">Día ${x.d}</div><div>${x.tr?`<span class="tag ${x.tr.startsWith('Avión')?'r':'b'}">${x.tr}</span><br>`:''}${x.txt.replace(/(Mañana:|Tarde:|Noche:|Mediodía:|Atardecer:|Tarde libre|Opcional:|Excursión:?)/g,'<b>$1</b>')}</div></div>`}).join('');
+ drawMap(r);
+ // seasons
+ $('seasons').innerHTML=S.map(s=>{const t=calc(r,s.id,st.t).tot;return `<div class="card ${s.id===st.s?'on':''}"><h3>${s.n}</h3>
+ <div class="mute">${s.t}</div>
+ ${Object.entries(s.sc).map(([n,v])=>`<div class="row"><span>${n==='Gente'?'Pocas multitudes':n==='Precio'?'Barato':n}</span><div class="bar"><i class="${n==='Playa'?'s':''}" style="width:${v*100}%"></i></div><b></b></div>`).join('')}
+ <p style="margin:.6em 0 .2em"><b>${fmtE(t)}</b> · ${fmtU(t)} <span class="mute">por persona en esta ruta, nivel ${T[st.t].n.toLowerCase()}</span></p>
+ <ul>${s.pros.map(p=>'<li>'+p+'</li>').join('')}</ul>
+ <ul class="mute">${s.cons.map(p=>'<li>'+p+'</li>').join('')}</ul>
+ <div>${s.ev.map(e=>`<span class="tag">${e}</span>`).join('')}</div></div>`}).join('');
+ // routes
+ $('routes').innerHTML=R.map(x=>{const t=calc(x,st.s,st.t).tot;return `<div class="card ${x.id===st.r?'on':''}" data-r="${x.id}" role="button" tabindex="0" style="cursor:pointer">
+ <span class="tag b">${x.tag}</span><h3>${x.n}</h3>
+ <p style="margin:.2em 0"><b>Países:</b> ${countries(x)}<br><b>Ciudades:</b> ${x.c.map(([c,n])=>`${C[c].n} (${n} noches)`).join(' → ')}</p>
+ <p style="margin:.3em 0"><b>${fmtE(t)}</b> · ${fmtU(t)}</p>
+ <p class="mute" style="margin:.3em 0">${x.p}</p><p class="mute" style="margin:.3em 0"><b>Contra:</b> ${x.k}</p>
+ <span class="tag">Mejor época: ${S.find(s=>s.id===x.best).n.toLowerCase()}</span></div>`}).join('');
+ // desglose
+ $('dTitle').textContent=`${r.n}, ${ss.n.toLowerCase()}, nivel ${T[st.t].n.toLowerCase()}`;
+ $('dTable').innerHTML=`<thead><tr><th>Ciudad</th><th class="num">Noches</th><th class="num">Alojamiento por noche (los 3)</th><th class="num">Alojamiento por persona</th><th class="num">Gasto diario por persona</th><th class="num">Tasa turística</th><th class="num">Subtotal por persona</th></tr></thead><tbody>
+ ${k.rows.map(x=>`<tr><td><b>${x.c.n}</b></td><td class="num">${x.n}</td><td class="num">${fmtE(x.lt)}</td><td class="num">${fmtE(x.lod)}</td><td class="num">${fmtE(x.day/x.n)} × ${x.n}</td><td class="num">${k.det?'incluida':fmtE(x.tax)}</td><td class="num"><b>${fmtE(x.sum)}</b><br><span class="mute">${fmtU(x.sum)}</span></td></tr>`).join('')}
+ <tr><td><b>Traslados entre ciudades</b></td><td></td><td></td><td></td><td></td><td></td><td class="num"><b>${fmtE(k.legs)}</b><br><span class="mute">${fmtU(k.legs)}</span></td></tr>
+ <tr><td><b>${k.det?'Seguro, eSIM y los días 1, 15 y 16 (vuelos, Vaticano, aeropuertos)':'Seguro, eSIM y varios'}</b></td><td></td><td></td><td></td><td></td><td></td><td class="num"><b>${fmtE(k.ex)}</b><br><span class="mute">${fmtU(k.ex)}</span></td></tr>
+ </tbody><tfoot><tr><td>Total por persona</td><td class="num">${k.nights}</td><td></td><td></td><td></td><td></td><td class="num">${fmtE(k.tot)}<br>${fmtU(k.tot)}</td></tr></tfoot>`;
+ // legs
+ $('legs').innerHTML=r.l.map(l=>`<div class="leg"><div><b>${C[l[0]].n} → ${C[l[1]].n}</b><div class="mute">${l[3]}</div></div><div>${l[2]}${l[6]?`<div class="mute">Alternativa: ${l[6]}</div>`:''}</div><div class="p">€${l[4]}–${l[5]}<div class="mute">USD ${Math.round(l[4]*st.fx)}–${Math.round(l[5]*st.fx)}</div></div></div>`).join('');
+ // tiers
+ $('tiers').innerHTML=T.map((x,i)=>`<div class="card ${i===st.t?'on':''}"><h3>${x.n}</h3><p class="mute" style="margin:0">Gasto diario base ~€${x.d} (${fmtU(x.d)}) por persona, sin alojamiento</p><ul>${x.inc.map(p=>'<li>'+p+'</li>').join('')}</ul></div>`).join('');
+}
+$('routes').addEventListener('click',e=>{const c=e.target.closest('[data-r]');if(c){st.r=c.dataset.r;save();render();$('plan').scrollIntoView({behavior:'smooth'})}});
+$('routes').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('[data-r]');if(c){st.r=c.dataset.r;save();render()}}});
+$('iTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.r=b.dataset.v;save();render()}});
+$('fx').value=st.fx;
+$('fx').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0.5&&v<2){st.fx=v;save();render()}});
+render();
+}
+</script>
+</body>
+</html>
